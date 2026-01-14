@@ -5,7 +5,7 @@ import { cookies } from 'next/headers';
 import { verifyAccessToken } from '@/lib/auth';
 import { del } from '@vercel/blob';
 
-export async function GET(req: Request, { params }: { params: { id: string } }) {
+export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
     try {
         const { id } = await params;
         await connectDB();
@@ -23,7 +23,7 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
     }
 }
 
-export async function DELETE(req: Request, { params }: { params: { id: string } }) {
+export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
     try {
         const { id } = await params;
 
